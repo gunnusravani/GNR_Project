@@ -1,0 +1,29 @@
+mkdir -p venv tmp pip-cache
+
+export TMPDIR=$(pwd)/tmp
+export TEMP=$(pwd)/tmp
+export TMP=$(pwd)/tmp
+export PIP_CACHE_DIR=$(pwd)/pip-cache
+
+echo $TMPDIR
+###output: /workspace/GNR_PRO/tmp
+echo $PIP_CACHE_DIR
+###output: /workspace/GNR_PRO/pip-cache
+
+python3 -m venv venv
+. venv/bin/activate
+
+TMPDIR=$(pwd)/tmp TEMP=$(pwd)/tmp TMP=$(pwd)/tmp \
+pip install --cache-dir=$(pwd)/pip-cache \
+torch torchvision --index-url https://download.pytorch.org/whl/cu118
+
+pip install --cache-dir=$(pwd)/pip-cache -r requirements.txt
+
+(venv) # python -c "import torch; print(torch.version.cuda, torch.cuda.is_available())"
+11.8 True
+(venv) # python -c "import numpy, torch, torchvision, transformers, matplotlib, certifi; print('OK')"
+OK
+(venv) # 
+
+
+

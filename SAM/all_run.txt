@@ -1,0 +1,7 @@
+
+
+python3 run.py --use-dataset --limit 10
+python3 run.py --use-dataset --limit 10 --viz-dir ./debug_viz
+
+python3 run.py --image photo.jpg --labels "dog,cat" --viz-dir ./debug_viz
+

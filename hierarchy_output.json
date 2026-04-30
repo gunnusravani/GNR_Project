@@ -1,0 +1,27 @@
+{
+  "animal": [
+    "dog",
+    "cat",
+    "bird",
+    "horse",
+    "cow",
+    "sheep",
+    "elephant",
+    "bear",
+    "zebra",
+    "giraffe",
+    "head"
+  ],
+  "vehicle": [
+    "car",
+    "truck",
+    "bicycle",
+    "motorcycle",
+    "airplane",
+    "boat",
+    "wheel"
+  ],
+  "building": [
+    "window"
+  ]
+}

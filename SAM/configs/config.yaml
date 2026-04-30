@@ -1,0 +1,55 @@
+device: "cuda"
+
+# SAM: model_type accepts vit_b / vit_l / vit_h (any case, vit-b ok) or short b, m, l, h
+# (m maps to ViT-L; there is no ViT-M in official SAM). Checkpoint must match the weights.
+# Examples: sam_vit_b_01ec64.pth, sam_vit_l_0b3195.pth, sam_vit_h_4b8939.pth
+
+sam:
+  model_type: "vit_b"
+  checkpoint: "./weights/sam_vit_b_01ec64.pth"
+
+clip:
+  model_name: "ViT-B/16"
+
+sliding_window:
+  size: 336
+  stride: 112
+
+mask:
+  min_area: 50
+  morphological_closing: false
+  closing_iterations: 1
+  gaussian_sigma: 0.0
+
+# Optional: stronger mask embeddings (erode strips edges; center sigma down-weights background).
+# For dog/cat-style runs try: erode_iterations: 1, center_weight_sigma_px: 28–48
+mask_embed:
+  erode_iterations: 0
+  center_weight_sigma_px: 0.0
+
+# Optional: per-mask demean reduces shared global offsets; margin/top1 abstain → background.
+# Thresholds apply after demean when per_mask_demean is true (not comparable to raw cosine).
+similarity:
+  per_mask_demean: false
+  min_top1_cosine: null
+  min_margin_cosine: null
+
+# Optional: group SAM fragments into objects (CLIP+DINO fusion → union-find), then one
+# CLIP label per merged region. Reuses mask_embed pooling settings for both branches.
+object_grouping:
+  enabled: true
+  dino_model: "facebook/dinov2-base"
+  use_iou_gate: false
+  min_pairwise_iou: 0.05
+  graph:
+    min_cosine: 0.82
+    max_centroid_dist_px: 96
+
+dataset:
+  name: "ADE20K"
+  root: "./ADE20K/ADEChallengeData2016"
+  split: "validation"
+  # If null, defaults to <parent of root>/objectInfo150.txt
+  object_info_path: null
+
+seed: 0

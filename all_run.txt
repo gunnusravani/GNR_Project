@@ -1,0 +1,1 @@
+python data/load_image.py ADE20K/ADEChallengeData2016/images/training/ADE_val_00000001.jpg
